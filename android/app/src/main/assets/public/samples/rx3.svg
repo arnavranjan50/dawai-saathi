@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" font-family="Georgia, serif">
+  <rect width="600" height="800" fill="#f8fafc"/>
+  <text x="30" y="60" font-size="28" fill="#0f766e" font-weight="bold">Arogya Thyroid &amp; Wellness Clinic</text>
+  <line x1="30" y1="84" x2="570" y2="84" stroke="#0f766e" stroke-width="3"/>
+  <text x="30" y="130" font-size="21" fill="#1e293b">Patient: Meera Devi   Age: 61</text>
+  <text x="30" y="195" font-size="52" fill="#0f766e">℞</text>
+  <text x="55" y="270" font-size="27" fill="#0f172a">1. Tab Thyronorm 50 mcg — 1-0-0 Empty Stomach (Cont.)</text>
+  <text x="55" y="355" font-size="27" fill="#0f172a">2. Tab Allegra 120 mg — 0-0-1 PC × 7 days</text>
+  <text x="55" y="440" font-size="27" fill="#0f172a">3. Tab Shelcal 500 mg — 0-1-0 PC × 30 days</text>
+  <text x="55" y="525" font-size="27" fill="#0f172a">4. Cap Becosules — 1-0-0 PC × 15 days</text>
+</svg>

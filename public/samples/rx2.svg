@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" font-family="Segoe Print, Comic Sans MS, cursive">
+  <rect width="600" height="800" fill="#fbfaf2"/>
+  <text x="30" y="60" font-size="30" font-family="Georgia" fill="#7f1d1d" font-weight="bold">CHC Gorakhpur — OPD</text>
+  <line x1="30" y1="85" x2="570" y2="85" stroke="#7f1d1d" stroke-width="3"/>
+  <text x="30" y="130" font-size="22" fill="#111">Savitri Devi  F/68   BP 150/94  FBS 168</text>
+  <text x="30" y="200" font-size="56" fill="#7f1d1d">℞</text>
+  <text x="60" y="270" font-size="28" fill="#111">1. Telma 40   1-0-0   cont.</text>
+  <text x="60" y="340" font-size="28" fill="#111">2. Amlong 5   0-0-1   cont.</text>
+  <text x="60" y="410" font-size="28" fill="#111">3. Glycomet 500   1-0-1  PC</text>
+  <text x="60" y="480" font-size="28" fill="#111">4. Amaryl 1mg   1-0-0  AC</text>
+  <text x="60" y="550" font-size="28" fill="#111">5. Ecosprin 75   0-1-0  PC</text>
+  <text x="60" y="630" font-size="24" fill="#334155">Continue all. Review after 1 month.</text>
+</svg>

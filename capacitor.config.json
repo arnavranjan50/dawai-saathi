@@ -1,0 +1,9 @@
+{
+  "appId": "in.dawaisaathi.app",
+  "appName": "Dawai Saathi",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Dawai Saathi</string>
+    <string name="title_activity_main">Dawai Saathi</string>
+    <string name="package_name">in.dawaisaathi.app</string>
+    <string name="custom_url_scheme">in.dawaisaathi.app</string>
+</resources>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" font-family="Segoe Print, Comic Sans MS, cursive">
+  <rect width="600" height="800" fill="#fffdf5"/>
+  <text x="30" y="60" font-size="30" font-family="Georgia" fill="#1e3a8a" font-weight="bold">Dr. A. Sharma, MBBS</text>
+  <text x="30" y="92" font-size="18" font-family="Georgia" fill="#334155">City Clinic, Bengaluru · Reg 45821</text>
+  <line x1="30" y1="110" x2="570" y2="110" stroke="#1e3a8a" stroke-width="3"/>
+  <text x="30" y="150" font-size="22" fill="#111">Name: Ramesh K.   Age: 54   Date: 27/11/26</text>
+  <text x="30" y="220" font-size="56" fill="#1e3a8a">℞</text>
+  <text x="60" y="300" font-size="30" fill="#111">1. Tab Pan 40 mg</text>
+  <text x="110" y="340" font-size="26" fill="#1d4ed8">1 - 0 - 0  AC  × 5 days</text>
+  <text x="60" y="420" font-size="30" fill="#111">2. Tab Azithral 500 mg</text>
+  <text x="110" y="460" font-size="26" fill="#1d4ed8">1 - 0 - 0  PC  × 5 days</text>
+  <text x="60" y="540" font-size="30" fill="#111">3. Tab Dolo 650 mg</text>
+  <text x="110" y="580" font-size="26" fill="#1d4ed8">1 - 0 - 1  PC  × 3 days</text>
+  <text x="380" y="740" font-size="26" fill="#1e3a8a">A. Sharma</text>
+</svg>

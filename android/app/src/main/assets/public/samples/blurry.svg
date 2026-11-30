@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" font-family="Segoe Print, Comic Sans MS, cursive">
+  <defs><filter id="b"><feGaussianBlur stdDeviation="7"/></filter></defs>
+  <rect width="600" height="800" fill="#e7e5df"/>
+  <g filter="url(#b)" transform="rotate(-6 300 400)">
+    <text x="30" y="60" font-size="30" fill="#1e3a8a">Dr. A. Sharma, MBBS</text>
+    <text x="60" y="300" font-size="30" fill="#111">1. Tab Pan 40 mg</text>
+    <text x="110" y="340" font-size="26" fill="#1d4ed8">1 - 0 - 1</text>
+    <text x="60" y="420" font-size="30" fill="#111">2. Tab Azithral</text>
+  </g>
+</svg>
