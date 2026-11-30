@@ -2,7 +2,6 @@
 
 **Dawai Saathi** is a zero-typing, voice-first mobile companion (PWA + Android Capacitor APK) that helps elderly and low-literacy patients in India take their prescribed medicines safely in **Hindi (`hi-IN`, incl. Bhojpuri phrasing)** and **Kannada (`kn-IN`)**.
 
-📄 **Pitch Deck:** [`Dawai_Saathi_Pitch_Deck.pdf`](./Dawai_Saathi_Pitch_Deck.pdf)
 
 ---
 
