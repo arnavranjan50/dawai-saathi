@@ -1,40 +1,68 @@
-# Dawai Saathi · दवाई साथी
+# Dawai Saathi · दवाई साथी · ದವಾಯಿ ಸಾಥಿ
 
-A voice-first PWA that helps elderly and low-literacy patients take their medicines correctly. It is for Hindi and Kannada speakers.
+**Dawai Saathi** is a zero-typing, voice-first mobile companion (PWA + Android Capacitor APK) that helps elderly and low-literacy patients in India take their prescribed medicines safely in **Hindi (`hi-IN`, incl. Bhojpuri phrasing)** and **Kannada (`kn-IN`)**.
+
+📄 **Pitch Deck:** [`Dawai_Saathi_Pitch_Deck.pdf`](./Dawai_Saathi_Pitch_Deck.pdf)
+
+---
+
+## Quick Start with Docker (One Command)
+
+A complete [`docker-compose.yml`](./docker-compose.yml) and [`Dockerfile`](./Dockerfile) are included at the repository root.
 
 ```bash
-# Start with one command via Docker (opens on http://localhost:3000):
 docker compose up --build
-
-# Or run locally with Node 22+:
-npm install
-npm run dev      # open on your phone over LAN (camera/mic need https or localhost)
-npm test         # safety and flow tests
-npm run build
 ```
 
-**Demo mode** is on whenever no keys are set. It has sample prescriptions, canned transcripts, a simulated incoming call, and a ⏩ fast-forward button. Two browser features also work without keys: Web Speech mic input and speechSynthesis voice output.
+- **App URL:** Open **http://localhost:3000** in your browser.
+- **Port Mapping:** `3000:3000` (`server/index.js` builds and serves the production `dist/` web app at `/` along with `/api/tts`, `/api/stt`, `/api/ocr`, `/api/lan`, and telephony endpoints on the same port).
+- To run in the background: `docker compose up -d --build` (and `docker compose down` to stop).
 
-## Flow
-Disclaimer (spoken) → caregiver-assisted setup and voice test → 📷 scan (guide frame, spoken hints, auto-capture on sharpness) → validated read → one-by-one spoken explanation → Yes/No (voice or tap; correct a medicine by voice or tap) → asks only the meal times it still needs → plan read-back → reminder calls (1 = taken, 2 = snooze 15 min, no answer → 2 retries 10 min apart → missed) → caregiver SMS after 2 missed doses → 🎤 push-to-talk follow-ups.
+---
 
-## Safety design (`src/core`)
-| Rule | Where |
+## Local Development & Mobile Setup (Node.js 22+)
+
+```bash
+npm install
+
+# Start Vite dev server (http://localhost:5173 + auto HTTPS Cloudflare mobile tunnel for phone QR)
+npm run dev
+
+# Run the 21 automated clinical safety & zero-typing invariant tests
+npm test
+
+# Build production web bundle + sync Capacitor Android project
+npm run mobile:sync
+
+# Run standalone production server on http://localhost:3000
+npm run build
+npm run server
+```
+
+- **Android APK:** An automated GitHub Actions workflow ([`.github/workflows/build-android-apk.yml`](./.github/workflows/build-android-apk.yml)) builds `app-debug.apk` on Node 22 + Java 21 on every push to `main`.
+- **Vercel Deployment:** Configured via [`vercel.json`](./vercel.json) and serverless routes under [`api/`](./api) (`/api/tts`, `/api/stt`, `/api/ocr`, `/api/lan`).
+
+---
+
+## Key Capabilities
+
+1. **Zero Typing (`0` `<input>` fields anywhere):** Enforced by unit test (`tests/core.test.js`). Every flow—patient onboarding, prescription scanning, schedule review, dose confirmation, and follow-up Q&A—works entirely through speech and large touch targets.
+2. **Voice Startup & Multi-Patient Profiles:** Asks in Hindi or Kannada for **(1) Patient Name**, **(2) Condition**, and **(3) Medicine Name(s)**, dynamically configuring the dashboard, condition care card, native-script scheduler, and multi-patient switcher (`मरीज़ / ರೋಗಿ`) with bidirectional `देवनागरी ↔ ಕನ್ನಡ` transliteration (`src/core/scriptNames.js`).
+3. **Face-Guarded Prescription Scan & Real OCR:** Runs on-device **MediaPipe BlazeFace** (`public/mediapipe/`) to block accidental face captures, verifies horizontal text-row transitions, and enforces an OCR confidence gate (`< 0.75` deterministically forces a retake).
+4. **120+ Indian Generics (~400 Brands):** Grounded in `src/data/drugs.json` (40 core NLEM drugs) + `src/data/indian_medicines_extra.json` (80+ additional Indian generics & ~250 brands) with spoken Hindi/Kannada phonetic aliases (`src/core/fuzzy.js`).
+5. **Bilingual Indic Speech + Whisper VAD:** Parallel `hi-IN`/`kn-IN` + `en-IN` speech recognition for seamless Hinglish/drug-brand code-switching, 25× whisper peak normalization (`src/adapters/vad.js`), single-singleton neural Hindi/Kannada MP3 TTS, and explicit mobile browser microphone permission triggering (`src/components/PTT.jsx`).
+6. **Live-Timed Schedule & Reminder Calls:** Deterministically parses `1-0-1`, `BD`, `TDS`, `OD`, `HS`, `SOS`, `AC`, `PC` into Morning / Afternoon / Night / SOS native-script cards and triggers live wall-clock (`Date.now()`) spoken reminder calls.
+
+---
+
+## Non-Negotiable Clinical Safety Rules (`src/core`)
+
+| Safety Invariant | Implementation |
 |---|---|
-| 40-drug grounding DB | `data/drugs.json` |
-| OCR confidence < 0.75 means retake; schedule re-derived from raw shorthand, LLM slots ignored | `safety.validateExtraction`, `parser.js` |
-| Unknown drug or unreadable frequency is flagged and never guessed; unclear meds are never scheduled | `explain.js`, `schedule.neededMeals` |
-| Red flags checked first, on every n-best alternative, even noisy ones | `safety.detectRedFlag`, `assistant.handleUtterance` |
-| Answers come only from templates plus DB fields, then pass a deterministic validator | `assistant.js`, `safety.validateAnswer` |
-| No diagnosis, dose changes or "stop": redirect to doctor (antibiotics: "finish the course") | `assistant.js` |
-| STT confidence < 0.6 means "Shor zyada hai…"; after 2 failures, tap-only Yes/No question tree | `assistant.js`, `Ask` |
-| Fuzzy drug match against the user's own list first, then the DB; < 0.7 asks "A ya B?" | `fuzzy.js` |
-| Bhojpuri/colloquial lexicon; replies mirror the user's word; language detected per utterance | `assistant.LEXICON`, `detectLang` |
-
-## Adapters (`src/adapters/index.js`)
-- **Vision**: OpenAI-compatible chat API (works with Gemini's OpenAI endpoint) or demo fixtures.
-- **STT**: Sarvam `saarika` → Whisper → browser Web Speech (n-best). Mic input uses noise suppression, auto gain and energy-based VAD.
-- **TTS**: Sarvam `bulbul` → browser speechSynthesis. Numbers are spelled out, with one-second pauses between sentences.
-- **Telephony/SMS**: `server/index.js`, a tiny Twilio bridge (`TWILIO_SID`, `TWILIO_TOKEN`, `TWILIO_FROM`, `PUBLIC_URL`). Without it, the app shows the simulated call screen.
-
-Known limits: Twilio `<Say>` has no Kannada voice, so real Kannada calls need pre-rendered audio. TTS is not dialect-accurate. Sarvam STT returns no confidence score, so a fixed prior is used after VAD confirms speech.
+| **Zero `<input>` tags in UI** | Enforced across `src/` by `tests/core.test.js` |
+| **Curated Indian medicine grounding** | `src/data/drugs.json` + `src/data/indian_medicines_extra.json` |
+| **OCR `< 0.75` → mandatory retake; shorthand re-derived deterministically** | `safety.validateExtraction`, `parser.js` |
+| **Unknown drug or missing frequency is never guessed or scheduled** | `explain.js`, `schedule.neededMeals` |
+| **Red flags checked first across all n-best speech alternatives → immediate `108` screen** | `safety.detectRedFlag`, `assistant.handleUtterance` |
+| **Deterministic output validator blocks diagnosis, dose changes, or "stop medicine"** | `assistant.js`, `safety.validateAnswer` |
+| **First-launch spoken medical disclaimer** | Spoken automatically before first use (`App.jsx`) |
