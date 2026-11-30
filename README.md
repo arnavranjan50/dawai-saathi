@@ -3,6 +3,10 @@
 A voice-first PWA that helps elderly and low-literacy patients take their medicines correctly. It is for Hindi and Kannada speakers.
 
 ```bash
+# Start with one command via Docker (opens on http://localhost:3000):
+docker compose up --build
+
+# Or run locally with Node 22+:
 npm install
 npm run dev      # open on your phone over LAN (camera/mic need https or localhost)
 npm test         # safety and flow tests
