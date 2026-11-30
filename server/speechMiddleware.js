@@ -32,7 +32,7 @@ function getRankedLanIps() {
 }
 
 async function ensureMobileHttpsTunnel(port = 5173) {
-  if (activeTunnelUrl || tunnelProc || process.env.VITEST) return;
+  if (activeTunnelUrl || tunnelProc || process.env.VITEST || process.env.VERCEL || process.env.CI) return;
   try {
     const cf = await import('cloudflared');
     if (!fsSync.existsSync(cf.bin)) {
@@ -232,18 +232,30 @@ export function runOcrOnWindows(imgPath) {
   });
 }
 
-const readBuffer = (req) =>
-  new Promise((resolve, reject) => {
+const readBuffer = async (req) => {
+  if (Buffer.isBuffer(req.body)) return req.body;
+  if (req.body instanceof Uint8Array) return Buffer.from(req.body);
+  if (typeof req.body === 'string') return Buffer.from(req.body);
+  if (req.body && typeof req.body === 'object' && Object.keys(req.body).length > 0) {
+    return Buffer.from(JSON.stringify(req.body));
+  }
+  return new Promise((resolve, reject) => {
     const chunks = [];
     req.on('data', (c) => chunks.push(c));
     req.on('end', () => resolve(Buffer.concat(chunks)));
     req.on('error', reject);
   });
+};
 
 export async function handleSpeechRoute(req, res) {
   const url = new URL(req.url, 'http://localhost');
 
   if (req.method === 'GET' && url.pathname === '/api/lan') {
+    if (process.env.VERCEL) {
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+      res.end(JSON.stringify({ ips: [], wifiIp: '', tunnelUrl: '' }));
+      return true;
+    }
     const ips = getRankedLanIps();
     if (!activeTunnelUrl && !tunnelProc) {
       const hostHeader = req.headers.host || 'localhost:5173';

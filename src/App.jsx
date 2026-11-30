@@ -346,7 +346,8 @@ export default function App() {
   const showNav = st.profile && screen !== 'startup';
   const statusClock = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
   const wifiUrl = lanInfo.wifiIp ? `http://${lanInfo.wifiIp}:${location.port || '5173'}/` : '';
-  const phoneShareUrl = lanInfo.tunnelUrl || wifiUrl || location.href;
+  const isPublicHttps = location.protocol === 'https:' && !/^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
+  const phoneShareUrl = lanInfo.tunnelUrl || (isPublicHttps ? location.origin : '') || wifiUrl || location.href;
 
   return (
     <div className="mobile-stage">
