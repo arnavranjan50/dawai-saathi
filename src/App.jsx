@@ -884,6 +884,61 @@ function StartupScreen({ ctx }) {
           ))}
         </div>
       )}
+
+      <SupportCard ctx={ctx} langOverride={uiLang} />
+    </div>
+  );
+}
+
+const SUPPORT_EMAIL = 'trlalic1030u@gmail.com';
+
+function SupportCard({ ctx, langOverride }) {
+  const activeLang = langOverride || ctx.lang || 'hi';
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(SUPPORT_EMAIL);
+      ctx.setToast(activeLang === 'kn' ? '✅ ಇಮೇಲ್ ವಿಳಾಸ ಕಾಪಿ ಆಗಿದೆ' : '✅ सपोर्ट ईमेल कॉपी हो गया');
+    } catch {
+      ctx.setToast(`📧 ${SUPPORT_EMAIL}`);
+    }
+  };
+  const speakSupport = () => {
+    const msg = activeLang === 'kn'
+      ? `ಆ್ಯಪ್ ಬಳಸುವಲ್ಲಿ ಯಾವುದೇ ಸಮಸ್ಯೆ ಅಥವಾ ಪ್ರಶ್ನೆ ಇದ್ದರೆ, ನಮಗೆ ಇಮೇಲ್ ಕಳುಹಿಸಿ: ${SUPPORT_EMAIL}`
+      : `ऐप चलाने में कोई भी समस्या या सवाल हो, तो हमें ईमेल भेजें: ${SUPPORT_EMAIL}`;
+    ctx.say([msg], activeLang, { force: true });
+  };
+
+  return (
+    <div className="card col" style={{ borderLeft: '4px solid #0d6e63', gap: 10 }}>
+      <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+        <h2 style={{ margin: 0, fontSize: 19 }}>
+          🛟 {activeLang === 'kn' ? 'ಸಹಾಯ ಮತ್ತು ಬೆಂಬಲ (Support)' : 'सहायता और संपर्क (Support)'}
+        </h2>
+        <button type="button" className="mini-btn" onClick={speakSupport}>
+          🔊 {activeLang === 'kn' ? 'ಕೇಳಿ' : 'सुनें'}
+        </button>
+      </div>
+      <div className="muted" style={{ fontSize: 15, lineHeight: 1.45 }}>
+        {activeLang === 'kn'
+          ? 'ಆ್ಯಪ್ ಬಳಸುವಲ್ಲಿ ಯಾವುದೇ ತೊಂದರೆ ಅಥವಾ ಪ್ರಶ್ನೆ ಇದ್ದರೆ ಇಮೇಲ್ ಮಾಡಿ:'
+          : 'ऐप में कोई भी समस्या या सवाल हो तो इस ईमेल पर संपर्क करें:'}
+      </div>
+      <div style={{ fontWeight: 800, fontSize: 17, color: '#084c44', wordBreak: 'break-all' }}>
+        📧 {SUPPORT_EMAIL}
+      </div>
+      <div className="row" style={{ gap: 8 }}>
+        <a
+          href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Dawai Saathi App Support')}`}
+          className="mini-btn primary"
+          style={{ flex: 1, textAlign: 'center', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
+        >
+          ✉️ {activeLang === 'kn' ? 'ಇಮೇಲ್ ಕಳುಹಿಸಿ' : 'ईमेल भेजें'}
+        </a>
+        <button type="button" className="mini-btn" onClick={copyEmail}>
+          📋 {activeLang === 'kn' ? 'ಕಾಪಿ' : 'कॉपी करें'}
+        </button>
+      </div>
     </div>
   );
 }
@@ -1062,6 +1117,7 @@ function Home({ ctx, doses }) {
       )}
 
       <Logs ctx={ctx} />
+      <SupportCard ctx={ctx} />
     </div>
   );
 }
@@ -1758,6 +1814,8 @@ function Settings({ ctx, onOpenInstall }) {
           </button>
         ))}
       </div>
+
+      <SupportCard ctx={ctx} />
 
       <div className="card col">
         <h2>🎙️ {lang === 'kn' ? 'ಮೈಕ್ರೊಫೋನ್ ವಿಧಾನ' : 'माइक्रोफ़ोन मोड'}</h2>
