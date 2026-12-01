@@ -2,7 +2,6 @@
 
 **Dawai Saathi** is a zero-typing, voice-first mobile companion (PWA + Android Capacitor APK) that helps elderly and low-literacy patients in India take their prescribed medicines safely in **Hindi (`hi-IN`, incl. Bhojpuri phrasing)** and **Kannada (`kn-IN`)**.
 
-
 📧 **Support:** [trlalic1030u@gmail.com](mailto:trlalic1030u@gmail.com)
 
 ---
@@ -18,8 +17,6 @@ docker compose up --build
 - **App URL:** Open **http://localhost:3000** in your browser.
 - **Port Mapping:** `3000:3000` (`server/index.js` builds and serves the production `dist/` web app at `/` along with `/api/tts`, `/api/stt`, `/api/ocr`, `/api/lan`, and telephony endpoints on the same port).
 - To run in the background: `docker compose up -d --build` (and `docker compose down` to stop).
-
-📧 **Support:** [trlalic1030u@gmail.com](mailto:trlalic1030u@gmail.com)
 
 ---
 
@@ -45,8 +42,6 @@ npm run server
 - **Android APK:** An automated GitHub Actions workflow ([`.github/workflows/build-android-apk.yml`](./.github/workflows/build-android-apk.yml)) builds `app-debug.apk` on Node 22 + Java 21 on every push to `main`.
 - **Vercel Deployment:** Configured via [`vercel.json`](./vercel.json) and serverless routes under [`api/`](./api) (`/api/tts`, `/api/stt`, `/api/ocr`, `/api/lan`).
 
-📧 **Support:** [trlalic1030u@gmail.com](mailto:trlalic1030u@gmail.com)
-
 ---
 
 ## Key Capabilities
@@ -57,8 +52,6 @@ npm run server
 4. **120+ Indian Generics (~400 Brands):** Grounded in `src/data/drugs.json` (40 core NLEM drugs) + `src/data/indian_medicines_extra.json` (80+ additional Indian generics & ~250 brands) with spoken Hindi/Kannada phonetic aliases (`src/core/fuzzy.js`).
 5. **Bilingual Indic Speech + Whisper VAD:** Parallel `hi-IN`/`kn-IN` + `en-IN` speech recognition for seamless Hinglish/drug-brand code-switching, 25× whisper peak normalization (`src/adapters/vad.js`), single-singleton neural Hindi/Kannada MP3 TTS, and explicit mobile browser microphone permission triggering (`src/components/PTT.jsx`).
 6. **Live-Timed Schedule & Reminder Calls:** Deterministically parses `1-0-1`, `BD`, `TDS`, `OD`, `HS`, `SOS`, `AC`, `PC` into Morning / Afternoon / Night / SOS native-script cards and triggers live wall-clock (`Date.now()`) spoken reminder calls.
-
-📧 **Support:** [trlalic1030u@gmail.com](mailto:trlalic1030u@gmail.com)
 
 ---
 
